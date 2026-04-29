@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 温暖明亮主题 - 浅色模式 */
+    --background: 40 50% 98%;
+    /* 暖奶油色背景 */
+    --foreground: 20 14.3% 4.1%;
+    /* 深褐色文字 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+
+    --primary: 25 95% 53%;
+    /* 活力橙主色 */
+    --primary-foreground: 60 9.1% 97.8%;
+
+    --secondary: 35 30% 90%;
+    /* 浅米色次要色 */
+    --secondary-foreground: 24 9.8% 10%;
+
+    --muted: 35 30% 90%;
+    --muted-foreground: 25 5.3% 44.7%;
+
+    --accent: 35 30% 90%;
+    --accent-foreground: 24 9.8% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 30 20% 90%;
+    /* 暖色边框 */
+    --input: 30 20% 90%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.75rem;
+    /* 稍微圆润一点 */
+  }
+
+  .dark {
+    /* 温暖明亮主题 - 深色模式 (咖啡色调，避免纯黑) */
+    --background: 20 14.3% 4.1%;
+    /* 深咖啡背景 */
+    --foreground: 60 9.1% 97.8%;
+    /* 暖白文字 */
+
+    --card: 24 9.8% 10%;
+    /* 深褐色卡片 */
+    --card-foreground: 60 9.1% 97.8%;
+
+    --popover: 24 9.8% 10%;
+    --popover-foreground: 60 9.1% 97.8%;
+
+    --primary: 25 95% 53%;
+    /* 保持活力橙 */
+    --primary-foreground: 60 9.1% 97.8%;
+
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 60 9.1% 97.8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* 打字动画 */
+.typing-indicator {
+  @apply flex items-center gap-2 px-4 py-3 bg-white rounded-2xl shadow-sm;
+
+  .dark & {
+    @apply bg-gray-800;
+  }
+
+  @apply animate-pulse;
+}
+
+.typing-dot {
+  @apply w-2 h-2 bg-gray-400 rounded-full animate-bounce;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* 情绪输入区域 */
+.emotion-input-container {
+  @apply p-4 border-t bg-gradient-to-r from-orange-50 to-pink-50;
+
+  .dark & {
+    @apply from-orange-900/20 to-pink-900/20 border-gray-800;
+  }
+}
+
+/* 任务卡片 */
+.task-card {
+  @apply rounded-xl border bg-white/80 backdrop-blur-sm p-6 shadow-sm;
+  @apply hover:shadow-md transition-all duration-200;
+
+  .dark & {
+    @apply bg-gray-800/80 border-gray-700;
+  }
+}
+
+@media (max-width: 768px) {
+  .task-card {
+    @apply p-4;
+  }
+}
+
+.task-card:hover {
+  @apply shadow-lg transform scale-[1.02];
+}
+
+.subtask-item {
+  @apply flex items-center gap-3 rounded-lg p-3 hover:bg-gray-50;
+  @apply transition-colors duration-150;
+
+  .dark & {
+    @apply hover:bg-gray-700/50;
+  }
+}
+
+/* 番茄钟计时器 */
+.pomodoro-timer {
+  @apply flex flex-col items-center gap-6 rounded-xl border bg-white/80;
+  @apply backdrop-blur-sm p-8 shadow-sm;
+
+  .dark & {
+    @apply bg-gray-800/80 border-gray-700;
+  }
+}
+
+.time-display {
+  @apply text-5xl font-bold tabular-nums text-transparent bg-clip-text;
+  @apply bg-gradient-to-r from-orange-600 to-yellow-600;
+
+  .dark & {
+    @apply from-orange-400 to-yellow-400;
+  }
+}
+
+/* 动画效果 */
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.animate-slide-in {
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+/* 代码块样式优化 */
+.prose pre {
+  @apply !bg-gray-900 !text-gray-100 rounded-lg overflow-hidden shadow-lg;
+}
+
+.prose code {
+  @apply !text-sm !font-mono;
+}
+
+.prose blockquote {
+  @apply !border-l-4 !border-blue-500 !bg-blue-50;
+  @apply !pl-6 !py-4 !rounded-r-lg !shadow-sm;
+
+  .dark & {
+    @apply !bg-blue-900/20;
+  }
+}
+
+/* 表格样式 */
+.prose table {
+  @apply !shadow-sm !rounded-lg !overflow-hidden;
+}
+
+.prose th {
+  @apply !bg-gray-100 !font-semibold;
+
+  .dark & {
+    @apply !bg-gray-800;
+  }
+}
+
+.prose td {
+  @apply !border-gray-200;
+
+  .dark & {
+    @apply !border-gray-700;
+  }
+}
+

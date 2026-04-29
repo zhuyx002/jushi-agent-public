@@ -1,0 +1,50 @@
+# System files
+.DS_Store
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+jushi_backend/.venv*/
+jushi_backend/.venv_runtime/
+
+# Debug files (not for production)
+debug_*.py
+
+# Node
+node_modules/
+.next/
+.next_stale_*/
+dist/
+build/
+.agent/
+.cursor/
+.claude/
+.qoder/
+
+# Artifacts
+jushi_deploy_package.zip
+*.zip
+
+# Runtime data
+infrastructure/mongodb/data/
+infrastructure/data/
+jushi_backend/app/data/documents/book-analysis/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Large generated exports
+jushi_backend/app/data/documents/**/exports/
